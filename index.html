@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f3b">
+<title>PATIENT PROTÉGÉ — Maquette de démonstration</title>
+<style>
+:root{--green:#123f3b;--green2:#17675d;--mint:#e8f4ef;--bg:#f4f7f6;--ink:#172522;--muted:#64736f;--line:#dce6e2;--white:#fff;--orange:#fff2df;--red:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:18px 16px 20px}header .top{display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:20px;margin:0}header p{margin:5px 0 0;color:#d7e9e4;font-size:13px}
+.pill{font-size:11px;border:1px solid #8bb7ab;border-radius:20px;padding:5px 9px;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:14px 14px 92px}.notice{background:#fff8e9;border:1px solid #f1d9a8;color:#6d4b13;padding:11px 12px;border-radius:12px;font-size:12px;margin-bottom:14px}
+h2{font-size:18px;margin:5px 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #123f3b08}
+.hero{background:linear-gradient(135deg,#e7f4ef,#fff);border-color:#cfe3da}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.patient{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:50%;background:#cce5da;color:var(--green);display:grid;place-items:center;font-weight:800;font-size:18px}
+button,select{font:inherit}button{border:0;border-radius:11px;padding:11px 14px;background:var(--green2);color:white;font-weight:650;cursor:pointer}button.secondary{background:var(--mint);color:var(--green)}button.ghost{background:white;color:var(--green);border:1px solid var(--line)}button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;min-height:98px;color:var(--ink)}.tile b{display:block;margin:7px 0 3px}.tile span{font-size:12px;color:var(--muted)}.ico{font-size:22px}
+.qrwrap{display:flex;gap:15px;align-items:center}.qr{width:116px;height:116px;flex:none;background:white;border:8px solid white;outline:1px solid var(--line);display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(13,1fr);gap:1px;padding:2px}
+.qr i{background:#143b36}.qr i:nth-child(3n),.qr i:nth-child(7n){background:white}.qr i:nth-child(11n){background:#143b36}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+.tag{display:inline-block;border-radius:20px;background:var(--mint);color:var(--green);padding:4px 8px;font-size:11px;font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.navinner{max-width:760px;width:100%;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{background:transparent;color:var(--muted);padding:7px 9px;font-size:11px;min-width:62px}nav button.active{color:var(--green);background:var(--mint)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;margin:5px 0 12px;color:var(--ink)}
+label{font-size:12px;font-weight:700;color:var(--muted)}.hidden{display:none!important}
+.alert{background:var(--orange);padding:11px;border-radius:12px;font-size:13px}.success{background:var(--mint);padding:11px;border-radius:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+@media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>PATIENT PROTÉGÉ</h1><p>Mon identité. Ma sécurité. Mon parcours de soins.</p></div><span class="pill">MAQUETTE v0.1</span></div></header>
+<main>
+<div class="notice"><b>Démo uniquement :</b> toutes les données sont fictives. Cette maquette n'est pas un service médical, ne communique avec aucun hôpital et ne doit recevoir aucune vraie donnée de santé.</div>
+<section id="home">
+ <div class="card hero">
+  <div class="row"><div class="patient"><div class="avatar">AK</div><div><b>Awa K.</b><div class="muted small">Patiente de démonstration</div><span class="tag">Profil fictif actif</span></div></div><span class="small muted">PP-000125</span></div>
+  <div class="row" style="margin-top:17px"><div><b>Bienvenue dans votre espace santé</b><div class="small muted">Vos informations et vos démarches au même endroit.</div></div></div>
+ </div>
+ <h2>Ma carte santé</h2>
+ <div class="card"><div class="qrwrap"><div class="qr" aria-label="Motif QR fictif" id="qr"></div><div><b>Carte santé numérique</b><p class="small muted">Identifiant : PP-000125<br>Statut : démonstration</p><span class="tag">QR non fonctionnel</span></div></div><div class="actions"><button onclick="show('card')">Voir ma carte</button><button class="secondary" onclick="simulateScan()">Simuler un scan</button></div></div>
+ <h2>Mes services</h2>
+ <div class="grid">
+  <button class="tile" onclick="show('identity')"><span class="ico">🪪</span><b>Mon identité</b><span>Profil et coordonnées</span></button>
+  <button class="tile" onclick="show('emergency')"><span class="ico">🩺</span><b>Urgence médicale</b><span>Informations essentielles</span></button>
+  <button class="tile" onclick="show('medicines')"><span class="ico">💊</span><b>Médicaments</b><span>Disponibilité et signalement</span></button>
+  <button class="tile" onclick="show('complaints')"><span class="ico">📝</span><b>Réclamations</b><span>Suggestions et suivi</span></button>
+  <button class="tile" onclick="show('history')"><span class="ico">🔐</span><b>Accès et confidentialité</b><span>Historique des consultations</span></button>
+  <button class="tile" onclick="show('professional')"><span class="ico">🏥</span><b>Espace professionnel</b><span>Simulation d'accès autorisé</span></button>
+ </div>
+</section>
+<section id="card" class="hidden"><h2>Ma carte santé</h2><div class="card"><div class="row"><b>PATIENT PROTÉGÉ</b><span class="tag">Démo</span></div><div class="qrwrap" style="margin:18px 0"><div class="qr" id="qr2"></div><div><b>Awa K.</b><p class="small muted">Identifiant PP-000125<br>Carte santé de démonstration</p></div></div><div class="alert">Ce motif représente un QR de démonstration. Il ne contient aucune donnée médicale et ne peut pas être scanné.</div></div><button class="secondary" onclick="show('home')">Retour à l'accueil</button></section>
+<section id="identity" class="hidden"><h2>Mon identité</h2><div class="card"><div class="kv"><span>Nom affiché</span><b>Awa K.</b></div><div class="kv"><span>Identifiant patient</span><b>PP-000125</b></div><div class="kv"><span>Date de naissance</span><b>Fictive — non renseignée</b></div><div class="kv"><span>Contact</span><b>Non renseigné</b></div><p class="small muted">Dans une future version, les informations seront vérifiées selon une procédure définie avec les établissements de santé.</p></div></section>
+<section id="emergency" class="hidden"><h2>Informations essentielles d'urgence</h2><div class="card"><div class="alert">Données fictives d'exemple. Ne pas utiliser pour une prise en charge réelle.</div><div class="kv"><span>Groupe sanguin</span><b>Non renseigné</b></div><div class="kv"><span>Allergies</span><b>À confirmer</b></div><div class="kv"><span>Traitements en cours</span><b>À confirmer</b></div><div class="kv"><span>Contact d'urgence</span><b>Non renseigné</b></div></div><p class="small muted">Ces informations ne remplacent jamais l'évaluation d'un professionnel de santé.</p></section>
+<section id="medicines" class="hidden"><h2>Médicaments essentiels</h2><div class="card"><b>Signaler une indisponibilité</b><label>Établissement (exemple)</label><input placeholder="Nom de l'établissement"><label>Médicament concerné</label><input placeholder="Nom du médicament"><label>Votre observation</label><textarea rows="3" placeholder="Décrivez brièvement la situation (démo)"></textarea><button onclick="demoMessage('Signalement simulé. Aucune donnée n’a été transmise.')">Envoyer le signalement de démonstration</button></div><div class="card"><b>Suivi des signalements</b><p class="small muted">Aucun signalement réel. Les signalements de cette maquette ne sont pas transmis.</p></div></section>
+<section id="complaints" class="hidden"><h2>Réclamations et suggestions</h2><div class="card"><label>Type de demande</label><select><option>Suggestion</option><option>Réclamation</option><option>Question</option></select><label>Votre message</label><textarea rows="4" placeholder="Écrivez votre message fictif"></textarea><button onclick="demoMessage('Votre demande de démonstration a été enregistrée uniquement à l’écran.')">Valider la demande de démo</button></div><div class="card"><b>Mes demandes</b><p class="small muted">Aucune demande enregistrée.</p></div></section>
+<section id="history" class="hidden"><h2>Accès et confidentialité</h2><div class="card"><b>Historique des accès</b><p class="small muted">Aucun accès professionnel réel enregistré dans cette maquette.</p><div class="kv"><span>Protection des données</span><b>À développer et auditer</b></div><div class="kv"><span>Gestion du consentement</span><b>À concevoir</b></div><div class="kv"><span>Journal d'audit</span><b>Simulation uniquement</b></div></div></section>
+<section id="professional" class="hidden"><h2>Espace professionnel de santé</h2><div class="card"><div class="alert">Simulation d'interface uniquement : aucune authentification professionnelle réelle n'est mise en place.</div><label>Identifiant patient</label><input id="patientId" value="PP-000125"><label>Motif de consultation</label><select id="reason"><option>Prise en charge</option><option>Urgence</option><option>Suivi médical</option></select><div class="actions"><button onclick="requestAccess()">Demander un accès de démonstration</button></div><div id="accessResult" class="small" style="margin-top:12px"></div></div></section>
+<section id="admin" class="hidden"><h2>Espace administration</h2><div class="card"><b>Tableau de bord — démonstration</b><div class="grid"><div><div class="muted small">Patients</div><h2>01</h2></div><div><div class="muted small">Établissements</div><h2>00</h2></div><div><div class="muted small">Réclamations</div><h2>00</h2></div></div><p class="small muted">Les fonctions de gestion, de vérification et d'audit restent à développer.</p></div></section>
+<footer>PATIENT PROTÉGÉ · Prototype conceptuel · Données fictives uniquement</footer>
+</main>
+<nav><div class="navinner"><button class="active" data-page="home" onclick="show('home')">⌂<br>Accueil</button><button data-page="card" onclick="show('card')">▦<br>Carte</button><button data-page="professional" onclick="show('professional')">✚<br>Soignant</button><button data-page="admin" onclick="show('admin')">⚙<br>Admin</button></div></nav>
+<script>
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function demoMessage(t){alert(t)}
+function simulateScan(){show('professional');document.getElementById('accessResult').textContent='Scan simulé : identifiant PP-000125 reconnu dans cet exemple. Une authentification et une autorisation réelles seraient obligatoires.'}
+function requestAccess(){let id=document.getElementById('patientId').value.trim();let out=document.getElementById('accessResult');if(id!=='PP-000125'){out.textContent='Aucun patient de démonstration correspondant.';return}out.innerHTML='<div class="success">Demande simulée : patient de démonstration identifié. Accès médical non ouvert. Dans le système réel, identité, rôle, motif, consentement ou procédure d’urgence devront être vérifiés.</div>'}
+function makeQR(el){for(let i=0;i<169;i++){let n=document.createElement('i');el.appendChild(n)}}
+makeQR(document.getElementById('qr'));makeQR(document.getElementById('qr2'));
+</script>
+</body></html>
